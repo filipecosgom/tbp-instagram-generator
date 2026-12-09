@@ -1,0 +1,273 @@
+{
+  "template_name": "The Black Planet — News Behemoth",
+  "purpose": "Transparent overlay template for a 4:5 Instagram news post",
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "aspect_ratio": "4:5",
+    "coordinate_system": "pixel coordinates from top-left",
+    "background": "transparent",
+    "safe_margin": {
+      "left": 72,
+      "right": 72,
+      "top": 20,
+      "bottom": 50
+    }
+  },
+  "design_rules": {
+    "photograph": "Do not include the source photograph in the overlay. It is the underlying variable image.",
+    "text_alignment": "Centered, except for the vertical right-edge account handle.",
+    "palette": {
+      "white": "#FFFFFF",
+      "orange": "#FF5A0A",
+      "gray": "#A6A6A6"
+    },
+    "headline_style": "All caps, tall condensed sans-serif, very heavy weight, tight line spacing.",
+    "suggested_font_fallbacks": [
+      "Bebas Neue",
+      "Oswald",
+      "League Gothic",
+      "Arial Narrow"
+    ]
+  },
+  "elements": [
+    {
+      "id": "right_edge_handle",
+      "type": "text",
+      "content": "@THEBLACKPLANET_ZINE",
+      "role": "brand_handle",
+      "position": {
+        "anchor": "top_right",
+        "x": 1040,
+        "y": 19
+      },
+      "size": {
+        "font_size": 25,
+        "rotation_degrees": 90,
+        "approximate_vertical_extent": 327
+      },
+      "style": {
+        "font_family": "bold sans-serif",
+        "font_weight": 700,
+        "color": "#FFFFFF",
+        "letter_spacing": 0
+      },
+      "notes": "Rotate clockwise; keep close to the right canvas edge."
+    },
+    {
+      "id": "category",
+      "type": "text",
+      "content": "{{category}}",
+      "default_content": "NEWS",
+      "role": "content_category",
+      "position": {
+        "anchor": "center",
+        "center_x": 540,
+        "top_y": 820
+      },
+      "size": {
+        "font_size": 38,
+        "line_height": 46
+      },
+      "style": {
+        "font_family": "bold sans-serif",
+        "font_weight": 700,
+        "color": "#FFFFFF",
+        "text_transform": "uppercase",
+        "alignment": "center"
+      }
+    },
+    {
+      "id": "category_underline",
+      "type": "line",
+      "role": "category_separator",
+      "position": {
+        "x1": 422,
+        "y1": 875,
+        "x2": 658,
+        "y2": 875
+      },
+      "style": {
+        "color": "#A6A6A6",
+        "thickness": 4,
+        "cap": "square"
+      }
+    },
+    {
+      "id": "headline",
+      "type": "rich_text",
+      "role": "main_headline",
+      "position": {
+        "anchor": "center",
+        "center_x": 540,
+        "top_y": 925,
+        "width": 1000,
+        "height": 250
+      },
+      "layout": {
+        "alignment": "center",
+        "line_count": 3,
+        "line_height": 84,
+        "text_transform": "uppercase",
+        "wrap": "manual preferred; otherwise wrap to fit width",
+        "maximum_width": 1000
+      },
+      "style": {
+        "font_family": "condensed display sans-serif",
+        "font_weight": 700,
+        "font_size": 81,
+        "color": "#FFFFFF",
+        "letter_spacing": -1,
+        "line_spacing": 0.9
+      },
+      "content_schema": {
+        "type": "array",
+        "description": "Each line is an ordered sequence of text runs. Use orange emphasis runs for selected names or keywords.",
+        "lines": [
+          [
+            {
+              "text": "{{headline_line_1_orange}}",
+              "color": "#FF5A0A"
+            },
+            {
+              "text": "{{headline_line_1_white}}",
+              "color": "#FFFFFF"
+            }
+          ],
+          [
+            {
+              "text": "{{headline_line_2_orange}}",
+              "color": "#FF5A0A"
+            },
+            {
+              "text": "{{headline_line_2_white}}",
+              "color": "#FFFFFF"
+            }
+          ],
+          [
+            {
+              "text": "{{headline_line_3_white}}",
+              "color": "#FFFFFF"
+            },
+            {
+              "text": "{{headline_line_3_orange}}",
+              "color": "#FF5A0A"
+            }
+          ]
+        ]
+      },
+      "reference_content": [
+        [
+          {
+            "text": "BEHEMOTH",
+            "color": "#FF5A0A"
+          },
+          {
+            "text": " RELEASED A COVER OF",
+            "color": "#FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "VENOM'S",
+            "color": "#FF5A0A"
+          },
+          {
+            "text": " “IN LEAGUE WITH SATAN”",
+            "color": "#FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "FEATURING ",
+            "color": "#FFFFFF"
+          },
+          {
+            "text": "SHAGRATH",
+            "color": "#FF5A0A"
+          },
+          {
+            "text": " OF ",
+            "color": "#FFFFFF"
+          },
+          {
+            "text": "DIMMU BORGIR",
+            "color": "#FF5A0A"
+          }
+        ]
+      ],
+      "notes": "Keep the headline visually dominant. Adjust font size slightly to fit content while retaining three centered lines and the white/orange emphasis pattern."
+    },
+    {
+      "id": "footer_prompt",
+      "type": "text",
+      "content": "{{footer_prompt}}",
+      "default_content": "Read about it here",
+      "role": "call_to_action",
+      "position": {
+        "anchor": "left",
+        "x": 160,
+        "baseline_y": 1273
+      },
+      "size": {
+        "font_size": 43,
+        "line_height": 52
+      },
+      "style": {
+        "font_family": "rounded geometric sans-serif",
+        "font_weight": 400,
+        "color": "#A6A6A6",
+        "alignment": "left"
+      }
+    },
+    {
+      "id": "footer_arrow",
+      "type": "text",
+      "content": "⟶",
+      "role": "directional_arrow",
+      "position": {
+        "anchor": "left",
+        "x": 562,
+        "baseline_y": 1273
+      },
+      "size": {
+        "font_size": 49
+      },
+      "style": {
+        "font_family": "sans-serif",
+        "font_weight": 300,
+        "color": "#A6A6A6"
+      },
+      "notes": "Use a thin right-pointing arrow with a long horizontal shaft."
+    },
+    {
+      "id": "footer_url",
+      "type": "text",
+      "content": "{{website}}",
+      "default_content": "theblackplanet.org",
+      "role": "website",
+      "position": {
+        "anchor": "left",
+        "x": 643,
+        "baseline_y": 1273
+      },
+      "size": {
+        "font_size": 43,
+        "line_height": 52
+      },
+      "style": {
+        "font_family": "condensed sans-serif",
+        "font_weight": 400,
+        "color": "#FFFFFF",
+        "alignment": "left"
+      }
+    }
+  ],
+  "rendering_notes": [
+    "Render all coordinates and sizes at 1080 × 1350, scaling proportionally for other output dimensions.",
+    "The overlay should contain typography, the short separator line, arrow, and handle only.",
+    "Keep the photo area transparent so an independent image can show through.",
+    "The lower headline and footer are positioned over a dark region in the reference. If needed, add a separate optional transparent-to-black gradient behind the text, but omit it from the default overlay because it may alter the underlying photograph.",
+    "Text measurements are visual estimates from the reference image; use font metrics and fit-to-width adjustments when rendering."
+  ]
+}
